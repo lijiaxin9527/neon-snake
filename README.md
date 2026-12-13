@@ -2,6 +2,8 @@
 
 ![霓虹贪吃蛇封面](./cover.png)
 
+**▶ 在线试玩：<https://lijiaxin9527.github.io/neon-snake/>**
+
 用 OpenGame Studio 自带的开源代码搭出来的经典贪吃蛇小游戏。
 
 - 棋盘 17 × 23，固定 30 Hz 确定性规则
