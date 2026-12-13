@@ -1,0 +1,36 @@
+{
+  "id": "neon-snake",
+  "title": "霓虹贪吃蛇",
+  "description": "Classic grid Snake rebuilt with an OpenGame arcade-2d shell: swipe or arrow keys, eat glowing pellets to grow, chase the golden pellet before it fades, and survive your own tail. Fixed 30 Hz deterministic rules with sub-tick interpolated neon rendering, Web Audio SFX and SDK-backed high score.",
+  "genre": "arcade",
+  "style": "minimal",
+  "setting": null,
+  "multiplayer": false,
+  "maxPlayers": 1,
+  "status": "ready",
+  "entry": "index.html",
+  "controls": "Swipe on the board or press arrow keys / WASD to turn; Space or P pauses; eat green pellets (+10) and golden pellets (+30).",
+  "plays": 0,
+  "likes": 0,
+  "createdAt": "2026-12-13T00:00:00.000Z",
+  "updatedAt": "2026-12-13T07:50:00.000Z",
+  "orientation": "portrait",
+  "tags": [
+    "classic",
+    "snake",
+    "arcade-2d"
+  ],
+  "i18n": {
+    "zh-CN": {
+      "title": "霓虹贪吃蛇",
+      "description": "经典网格贪吃蛇，用 OpenGame 的 arcade-2d 底盘重做：滑动或方向键转向，吃光点变长，抢在金色光点消失前吞下它，同时别咬到自己的尾巴。固定 30Hz 确定性规则 + 亚帧插值的霓虹画面，带合成音效与云端最高分。",
+      "controls": "在棋盘上滑动或按方向键 / WASD 转向，空格或 P 暂停；绿色光点 +10，金色光点 +30。"
+    },
+    "en": {
+      "title": "Neon Snake",
+      "description": "Classic grid snake rebuilt on the OpenGame arcade-2d chassis: swipe or use arrow keys, eat glowing pellets to grow, grab the golden pellet before it fades, and never bite your own tail.",
+      "controls": "Swipe the board or press arrow keys / WASD to turn; Space or P pauses; green pellets +10, golden pellets +30."
+    }
+  },
+  "cover": "cover.png"
+}

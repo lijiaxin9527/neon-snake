@@ -1,0 +1,14 @@
+霓虹贪吃蛇 · Neon Snake
+Copyright 2026 lijiaxin9527
+
+This product includes software developed as part of OpenGame / OpenMotion
+(https://github.com/nexu-io/openmotion), licensed under the Apache License 2.0:
+
+  - templates/game-kits/arcade-2d/logic.js   (rule-module contract and pilot/reference-route pattern)
+  - templates/game-kits/arcade-2d/client.js  (fixed-step loop, interpolation, SDK/__omGame hooks)
+  - templates/game-kits/arcade-2d/kits/OneHandInput.js  (copied, unmodified)
+  - templates/games/xhu8jgxommyetduju0kri1-sv/src/sdk.js  (storage/audio/pause baseline pattern)
+
+The game rules, rendering, effects and tuning in this repository are original
+and were written for Neon Snake. Files derived from the sources above have been
+modified accordingly.

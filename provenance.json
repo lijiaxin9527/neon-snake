@@ -1,0 +1,11 @@
+{
+  "template": "opengame/game-kits/arcade-2d",
+  "kit": "OneHandInput",
+  "notes": "Built on the OpenGame arcade-2d logic/client chassis. The deterministic rules (src/logic.js) and the presentation loop (src/client.js) keep the same contract: meta/setup/validateAction/applyAction/isGameOver/viewFor plus referenceRoute and summarize for the headless simulator, and window.__omGame for browser playtests.",
+  "references": [
+    "opengame/templates/game-kits/arcade-2d/logic.js",
+    "opengame/templates/game-kits/arcade-2d/client.js",
+    "opengame/templates/game-kits/arcade-2d/kits/OneHandInput.js",
+    "opengame/templates/games/xhu8jgxommyetduju0kri1-sv/src/sdk.js"
+  ]
+}

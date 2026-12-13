@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#060a16">
+  <title>霓虹贪吃蛇 · Neon Snake</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070c18'/%3E%3Cpath d='M14 40h16V24h20' fill='none' stroke='%234dffb8' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='24' r='5' fill='%232ee6ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="贪吃蛇棋盘"></canvas>
+
+  <header class="hud" id="hud">
+    <div class="score">
+      <span class="cap">SCORE</span>
+      <strong id="score">0</strong>
+      <span class="target" id="target">／ 150</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>BEST</span><b id="best">0</b></div>
+      <div class="stat"><span>LEN</span><b id="len">3</b></div>
+      <div class="speed">
+        <span>SPEED</span>
+        <i class="bar"><b id="speedbar"></b></i>
+      </div>
+      <button class="icon" id="sound" type="button" aria-label="声音" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon" id="pause" type="button" aria-label="暂停">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1.4" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.4" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="overlay show" id="start">
+    <div class="card">
+      <div class="eyebrow"><i></i>OPEN GAME · ARCADE 2D<i></i></div>
+      <h1><span>霓虹</span>贪吃蛇<em>NEON SNAKE</em></h1>
+      <p class="lede">滑动或方向键转向，吃掉光点变长。<br>别撞墙，也别咬到自己。</p>
+      <div class="chips">
+        <span><b class="dot green"></b>苹果 +10</span>
+        <span><b class="dot gold"></b>金色 +30</span>
+        <span><b class="dot pink"></b>急转弯</span>
+      </div>
+      <button class="play" id="play" type="button">开始游戏<i></i></button>
+      <p class="keys">↑ ↓ ← → / WASD 转向 · 空格暂停 · 金色光点会消失</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="paused">
+    <div class="card slim">
+      <div class="eyebrow"><i></i>PAUSED<i></i></div>
+      <h2>暂停中</h2>
+      <p class="lede">深呼吸，光点不会跑。</p>
+      <button class="play" id="resume" type="button">继续<i></i></button>
+    </div>
+  </div>
+
+  <div class="overlay" id="over">
+    <div class="card slim">
+      <div class="eyebrow" id="over-eyebrow"><i></i>GAME OVER<i></i></div>
+      <h2 id="over-title">撞墙了</h2>
+      <p class="lede" id="over-sub">得分 0 · 身长 3</p>
+      <div class="result">
+        <div><span>本局得分</span><strong id="final-score">0</strong></div>
+        <div><span>最高分</span><strong id="final-best">0</strong></div>
+        <div><span>最长身长</span><strong id="final-len">3</strong></div>
+      </div>
+      <button class="play" id="again" type="button">再来一局<i></i></button>
+      <button class="ghost" id="continue" type="button" hidden>继续挑战（无尽）</button>
+    </div>
+  </div>
+
+  <footer class="hint" id="hint">滑动 / 方向键 转向</footer>
+
+  <div id="boot-err" hidden></div>
+  <script>
+    (function () {
+      var box = document.getElementById('boot-err');
+      var debug = /[?&]debug/.test(location.search);
+      function report(msg) {
+        box.hidden = false;
+        box.textContent = '启动错误：' + msg;
+        document.title = '启动错误 · Neon Snake';
+      }
+      addEventListener('error', function (e) { report((e && (e.message || e.error && e.error.message)) || 'script error'); });
+      addEventListener('unhandledrejection', function (e) { report(String((e && e.reason && (e.reason.message || e.reason)) || 'promise rejection')); });
+      if (debug) {
+        setInterval(function () {
+          var g = window.__omGame;
+          var line;
+          if (!g) line = 'boot pending: module not ready';
+          else {
+            var st = g.getStats();
+            line = 'tick ' + st.tick + ' score ' + st.score + ' len ' + st.length + ' phase ' + st.phase + ' fps ' + st.fps + ' started ' + st.started;
+          }
+          box.hidden = false;
+          box.textContent = 'DBG ' + line;
+          document.title = 'DBG · ' + line;
+        }, 900);
+      }
+    })();
+  </script>
+
+  <script type="module" src="./src/client.js"></script>
+</body>
+</html>
