@@ -4,6 +4,8 @@
 
 **▶ 在线试玩：<https://lijiaxin9527.github.io/neon-snake/>**
 
+**▶ 离线单文件版：[`offline.html`](./offline.html)** —— 全部 CSS/JS 内联，双击就能玩，不需要服务器。
+
 用 OpenGame Studio 自带的开源代码搭出来的经典贪吃蛇小游戏。
 
 - 棋盘 17 × 23，固定 30 Hz 确定性规则
