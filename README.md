@@ -1,5 +1,7 @@
 # 霓虹贪吃蛇 · NEON SNAKE
 
+![霓虹贪吃蛇封面](./cover.png)
+
 用 OpenGame Studio 自带的开源代码搭出来的经典贪吃蛇小游戏。
 
 - 棋盘 17 × 23，固定 30 Hz 确定性规则
@@ -53,7 +55,7 @@ kits/OneHandInput.js 触屏手势
 | 帧率 | ✅ 51–61 fps（430×932 @2x 软件渲染） |
 | 控制台错误 | ✅ 0 条 |
 
-截图在 `/root/wyc/snake-shots/`，封面 `cover.png`。
+封面见 `cover.png`。
 
 ## 本地跑
 
